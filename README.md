@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GrupPatungan 💰
 
-## Getting Started
+> **Status: Project masih dalam pengembangan (on progress). Fitur dan tampilan dapat berubah sewaktu-waktu.**
 
-First, run the development server:
+**Split expenses with friends easily using QRIS payments**
+
+A modern web application for managing shared expenses within groups, with integrated QRIS payment system.
+
+## 🚀 Features
+
+### Stage 1: Account Setup
+- User registration with automatic unique ID generation (6 characters)
+- Secure password authentication
+- QRIS QR code upload for receiving payments
+
+### Stage 2: Group Management  
+- Create multiple expense groups
+- Invite friends using their unique IDs
+- View all group members
+
+### Stage 3: Expense Tracking
+- Add expenses with automatic split calculation
+- Track who paid and who owes
+- View expense history per group
+
+### Stage 4: QRIS Payment
+- View payer's QRIS QR code directly in app
+- Scan and pay instantly
+- Mark payment as sent
+
+### Stage 5: Payment Confirmation
+- Three-state payment status:
+  - 🔴 **Pending** - Not paid yet
+  - 🟡 **Waiting** - Payment sent, awaiting confirmation
+  - 🟢 **Confirmed** - Payment confirmed by payer
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: MongoDB with Mongoose
+- **Authentication**: NextAuth.js
+- **ID Generation**: nanoid
+
+## 📦 Installation
 
 ```bash
+npm install --legacy-peer-deps
+cp .env.example .env.local
+# Edit .env.local with your values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🗂️ Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+├── api/auth/          # Authentication endpoints
+├── auth/              # Login/Register pages
+├── dashboard/         # Main app (TODO)
+└── groups/            # Group management (TODO)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+models/
+├── User.ts            # User schema with uniqueId
+└── Group.ts           # Group & Expense schemas
 
-## Learn More
+lib/
+├── auth.ts            # NextAuth config
+└── mongodb.ts         # Database connection
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🚧 Status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+✅ **Completed:**
+- Authentication system (register/login)
+- Database models (User, Group, Expense)
+- Landing page with features showcase
+- MongoDB integration
+- Environment configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🔄 **In Progress:**
+- Dashboard implementation
+- Group creation & management
+- Expense tracking
+- QRIS upload & display
+- Payment confirmation workflow
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License
